@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 224 32% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 32% 12%;
+    --muted: 220 20% 95%;
+    --muted-foreground: 220 12% 42%;
+    --border: 220 16% 88%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 228 24% 6%;
+    --foreground: 210 20% 96%;
+    --card: 228 22% 9%;
+    --card-foreground: 210 20% 96%;
+    --muted: 228 18% 13%;
+    --muted-foreground: 218 14% 64%;
+    --border: 228 16% 18%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 228 24% 6%;
+    --accent: 263 85% 66%;
+    --accent-foreground: 0 0% 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-brand-blue/25 selection:text-foreground;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-blue ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .accent-text {
+    @apply bg-gradient-to-r from-brand-blue to-brand-violet bg-clip-text text-transparent;
+  }
+}

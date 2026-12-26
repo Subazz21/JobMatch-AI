@@ -1,0 +1,10 @@
+# Optional production PostgreSQL + pgvector + ML/NLP dependencies.
+# Install in a Python 3.11/3.12 production container or when enabling real ML providers:
+#   EMBEDDING_PROVIDER=sentence_transformers
+#   RESUME_PARSER=pymupdf
+psycopg[binary]==3.2.4
+pgvector==0.3.6
+PyMuPDF==1.25.2
+spacy==3.8.4
+sentence-transformers==3.4.1
+razorpay==1.4.2
